@@ -89,11 +89,11 @@ function App() {
       const result = await supabase.from('wishes').insert({ invitation_id: wedding.invitationId, guest_name, message }).select('id,guest_name,message,created_at').single();
       if (result.error) { showNotice('Wish could not be sent. Please try again.'); return; }
       setWishes(current => [result.data, ...current]);
-      showNotice('Your wish was sent. Thank you!');
+      showNotice('Thankyou for your warm wish');
     } else {
       const next = [{ id: crypto.randomUUID(), guest_name, message, created_at: new Date().toISOString() }, ...wishes];
       setWishes(next); localStorage.setItem('wedding-wishes', JSON.stringify(next));
-      showNotice('Saved on this device. Connect Supabase to share wishes with guests.');
+      showNotice('Thankyou for your warm wish');
     }
     form.reset();
   };
