@@ -1,0 +1,44 @@
+name: Publish wedding invitation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build for the repository path
+        run: |
+          base="/${GITHUB_REPOSITORY#*/}/"
+          sed -i "s|src=\"/assets/|src=\"${base}assets/|g" src/App.tsx
+          sed -i "s|href=\"/\"|href=\"${base}\"|g" src/Admin.tsx
+          sed -i "s|'/admin'|'${base}admin'|g" src/main.tsx
+          npm run build -- --base="$base"
+          mkdir -p dist/admin
+          cp dist/index.html dist/admin/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
