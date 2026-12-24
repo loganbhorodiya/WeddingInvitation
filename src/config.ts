@@ -5,6 +5,6 @@ export const wedding = {
   dateISO: '2027-02-11',
   timezone: 'Asia/Kolkata',
   venue: null as null | { name: string; address: string; mapsUrl: string },
-  musicUrl: '/assets/indian-wedding-ambient.wav' as null | string,
+  musicUrl: `${import.meta.env.BASE_URL}assets/indian-wedding-ambient.wav` as null | string,
   invitationId: 'kunal-bhawana-2027',
 };
