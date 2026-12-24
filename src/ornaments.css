@@ -1,0 +1,4 @@
+.peacocks img{width:90px;height:60px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 2px #73563c88)}
+.peacocks img:first-child{transform:scaleX(-1)}
+.peacocks img:last-child{transform:none}
+.opened .intro-copy{opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}

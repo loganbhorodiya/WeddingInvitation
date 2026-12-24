@@ -1,0 +1,19 @@
+# Dependencies and local caches
+node_modules/
+.npm-cache/
+.npm/
+.vite/
+npm-debug.log*
+
+# Generated files
+dist/
+*.tsbuildinfo
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
