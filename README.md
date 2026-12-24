@@ -9,7 +9,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open the local URL printed by Vite. Edit all wedding details in `src/config.ts`. The venue section remains hidden until `venue` is filled in. Add your own licensed or recorded music file in `public/assets/` and set `musicUrl` in the configuration to show the music control. Playback starts after a guest taps it.
+Open the local URL printed by Vite. Edit all wedding details in `src/config.ts`. The venue section remains hidden until `venue` is filled in. The invitation includes original gentle Indian wedding instrumental music in `public/assets/`. It starts at low volume when a guest opens the invitation and can be paused with the music button. Browsers that block playback still let guests start it with that button.
 
 ## Connect guest features
 

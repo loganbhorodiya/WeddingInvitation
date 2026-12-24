@@ -76,7 +76,11 @@ function App() {
   }, [open, reducedMotion]);
 
   const showNotice = (message: string) => { setNotice(message); setTimeout(() => setNotice(''), 4500); };
-  const openCard = () => { setOpen(true); markVisit('opened'); setTimeout(() => document.getElementById('invite-heading')?.focus(), 1350); };
+  const openCard = () => {
+    setOpen(true); markVisit('opened');
+    if (audio.current) { audio.current.volume = 0.28; void audio.current.play().then(() => setMusicPlaying(true)).catch(() => {}); }
+    setTimeout(() => document.getElementById('invite-heading')?.focus(), 1350);
+  };
   const replay = () => { setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const sendWish = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -120,7 +124,7 @@ function App() {
   const toggleMusic = async () => {
     if (!audio.current) return;
     if (musicPlaying) { audio.current.pause(); setMusicPlaying(false); }
-    else { try { await audio.current.play(); setMusicPlaying(true); } catch { showNotice('Music could not be played.'); } }
+    else { try { audio.current.volume = 0.28; await audio.current.play(); setMusicPlaying(true); } catch { showNotice('Music could not be played.'); } }
   };
 
   return <main className={open ? 'experience opened' : 'experience'}>
