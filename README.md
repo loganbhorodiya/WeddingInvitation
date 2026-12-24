@@ -9,7 +9,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open the local URL printed by Vite. Edit all wedding details in `src/config.ts`. The venue section remains hidden until `venue` is filled in. The invitation includes original gentle Indian wedding instrumental music in `public/assets/`. It starts at low volume when a guest opens the invitation and can be paused with the music button. Browsers that block playback still let guests start it with that button.
+Open the local URL printed by Vite. Edit all wedding details in `src/config.ts`. The venue section remains hidden until `venue` is filled in. The invitation includes original gentle Indian wedding instrumental music in `public/assets/`. It tries to start at low volume when the site loads and can be paused with the music button. If a browser blocks audible autoplay, it starts on the guest's first interaction.
 
 ## Connect guest features
 

@@ -36,6 +36,40 @@ function App() {
   const curtainRecorded = useRef(false);
 
   useEffect(() => {
+    const player = audio.current;
+    if (!player) return;
+    player.volume = 0.28;
+    let started = false;
+    const stopRetrying = () => {
+      document.removeEventListener('pointerdown', startMusic);
+      document.removeEventListener('keydown', startMusic);
+    };
+    const startMusic = () => {
+      if (started) return;
+      if (!player.paused) {
+        started = true;
+        setMusicPlaying(true);
+        stopRetrying();
+        return;
+      }
+      void player.play().then(() => {
+        started = true;
+        setMusicPlaying(true);
+        stopRetrying();
+      }).catch(() => { /* A first guest interaction can unlock browser playback. */ });
+    };
+    const onPlay = () => { started = true; setMusicPlaying(true); stopRetrying(); };
+    player.addEventListener('play', onPlay);
+    startMusic();
+    document.addEventListener('pointerdown', startMusic);
+    document.addEventListener('keydown', startMusic);
+    return () => {
+      stopRetrying();
+      player.removeEventListener('play', onPlay);
+    };
+  }, []);
+
+  useEffect(() => {
     const timer = setInterval(() => setClock(countdown()), 1000);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const changed = () => setReducedMotion(motion.matches);
@@ -167,7 +201,7 @@ function App() {
     </section>
     {hearts.map(id => <span className="floating-heart" key={id} aria-hidden="true">♥</span>)}
     {notice && <div className="toast" role="status">{notice}</div>}
-    {wedding.musicUrl && <audio ref={audio} src={wedding.musicUrl} loop preload="none" />}
+    {wedding.musicUrl && <audio ref={audio} src={wedding.musicUrl} loop preload="auto" autoPlay />}
     {wishModal && <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setWishModal(false); }}><section className="modal" role="dialog" aria-modal="true" aria-labelledby="wish-title"><button className="modal-close" onClick={() => setWishModal(false)} aria-label="Close">×</button><div className="lotus">✿</div><h2 id="wish-title">Your wishes</h2><form onSubmit={sendWish}><label>Your name<input name="name" maxLength={80} required /></label><label>Your wedding wish<textarea name="message" maxLength={500} rows={3} required /></label><button className="royal-button">Send your wish</button></form><div className="wish-list">{wishes.length ? wishes.map(wish => <blockquote key={wish.id}><p>{wish.message}</p><cite>— {wish.guest_name}</cite></blockquote>) : <p>Be the first to leave a wish.</p>}</div></section></div>}
   </main>;
 }
