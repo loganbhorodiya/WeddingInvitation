@@ -183,7 +183,7 @@ function App() {
           <div className="date-rule" data-reveal><span>{part('month').toUpperCase()}</span><div><small>{part('weekday').toUpperCase()}</small><strong>{part('day')}</strong><small>{part('year')}</small></div></div>
           <p className="invitation-verse" data-reveal>Your presence and blessings<br/>will make our celebration complete.</p>
           <p className="signature" data-reveal>With Love,<br/><b>{wedding.groom} &amp; {wedding.bride}</b></p>
-          <div className="peacocks" aria-hidden="true"><img src="/assets/peacock-small.png" alt=""/><img src="/assets/peacock-small.png" alt=""/></div>
+          <div className="peacocks" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}assets/peacock-small.png`} alt=""/><img src={`${import.meta.env.BASE_URL}assets/peacock-small.png`} alt=""/></div>
         </div>
       </article>
       <div className="rose-petals" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} style={{ '--i': i } as React.CSSProperties}>❧</span>)}</div>
